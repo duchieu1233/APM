@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng Nhập</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <div class="auth-container">
+        <div class="auth-card">
+
+            <h1>Đăng Nhập</h1>
+
+            <% if (typeof error !== "undefined" && error) { %>
+                <div style="
+                    background:#ffe6e6;
+                    color:red;
+                    padding:10px;
+                    margin-bottom:15px;
+                    border-radius:6px;
+                    text-align:center;
+                ">
+                    <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/login" method="POST">
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email"
+                    required
+                >
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Mật khẩu"
+                    required
+                >
+
+                <button type="submit">
+                    Đăng Nhập
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+                Chưa có tài khoản?
+                <a href="/register">Đăng Ký</a>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Hồ sơ</title>
+
+<link rel="stylesheet" href="/css/style.css">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+
+</head>
+
+<body>
+
+<%- include("residentSidebar") %>
+
+<div class="main">
+
+    <h1 class="page-title">
+
+        Hồ Sơ Cá Nhân
+
+    </h1>
+
+    <div class="profile-grid">
+
+        <!-- LEFT -->
+
+        <div class="profile-card">
+
+            <h2>
+
+                Thông Tin Cá Nhân
+
+            </h2>
+
+            <div class="profile-user">
+
+                <div class="profile-avatar">
+
+                    <%= resident.fullName
+                    ? resident.fullName.charAt(0)
+                    : "R" %>
+
+                </div>
+
+                <div>
+
+                    <h3>
+
+                        <%= resident.fullName %>
+
+                    </h3>
+
+                    <p>
+
+                        Cư dân
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="profile-field">
+
+                <label>
+
+                    Email
+
+                </label>
+
+                <div class="profile-input">
+
+                    <%= resident.email %>
+
+                </div>
+
+            </div>
+
+            <div class="profile-field">
+
+                <label>
+
+                    Số điện thoại
+
+                </label>
+
+                <div class="profile-input">
+
+                    <%= resident.phone || "Chưa cập nhật" %>
+
+                </div>
+
+            </div>
+
+            <div class="profile-field">
+
+                <label>
+
+                    Loại cư trú
+
+                </label>
+
+                <div class="profile-input">
+
+                    <%= resident.ownership || "Cư dân" %>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div class="profile-card">
+
+            <h2>
+
+                Thông Tin Căn Hộ
+
+            </h2>
+
+            <div class="apartment-grid">
+
+                <div class="profile-field">
+
+                    <label>
+
+                        Mã căn hộ
+
+                    </label>
+
+                    <div class="profile-input">
+
+                        <%= apartment?.code || "N/A" %>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-field">
+
+                    <label>
+
+                        Tòa
+
+                    </label>
+
+                    <div class="profile-input">
+
+                        <%= apartment?.building || "N/A" %>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-field">
+
+                    <label>
+
+                        Tầng
+
+                    </label>
+
+                    <div class="profile-input">
+
+                        <%= apartment?.floor || "N/A" %>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-field">
+
+                    <label>
+
+                        Phòng ngủ
+
+                    </label>
+
+                    <div class="profile-input">
+
+                        <%= apartment?.bedrooms || "N/A" %>
+
+                    </div>
+
+                </div>
+
+                <div class="profile-field full-width">
+
+                    <label>
+
+                        Diện tích
+
+                    </label>
+
+                    <div class="profile-input">
+
+                        <%= apartment?.area || "N/A" %> m²
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
